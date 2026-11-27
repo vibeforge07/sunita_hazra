@@ -24,7 +24,6 @@ export function Opening() {
 
   // scroll story
   const bgScale = useTransform(p, [0, 0.6], [1, 1.12]);
-  const early = useTransform(p, [0, 0.22], [1, 0]);
   const hint = useTransform(p, [0, 0.08], [1, 0]);
   const leftX = useTransform(p, [0, 0.32], ['0%', '-60%']);
   const rightX = useTransform(p, [0, 0.32], ['0%', '60%']);
@@ -34,10 +33,17 @@ export function Opening() {
   const flood = useTransform(p, [0.12, 0.58], [0.9, 11], { ease: (v) => v * v });
   const sealScale = useTransform(p, [0, 0.6], [1, 1.12]);
   const ringTurn = useTransform(p, [0, 1], [0, 140]);
+  const blessingColor = useTransform(p, [0.28, 0.48], ['#8C0F17', '#F2D58F']);
+  const blessingBg = useTransform(p, [0.2, 0.4], ['rgba(255, 248, 231, 0.78)', 'rgba(255, 248, 231, 0)']);
+  const blessingBorder = useTransform(p, [0.2, 0.4], ['rgba(184, 138, 44, 0.35)', 'rgba(184, 138, 44, 0)']);
   const nameColor = useTransform(p, [0.3, 0.5], ['#6E0F14', '#E9C982']);
   const dateColor = useTransform(p, [0.3, 0.5], ['#5B3A2C', '#FFF1D6']);
   const guestColor = useTransform(p, [0.3, 0.5], ['#B3121B', '#FFF1D6']);
   const endHint = useTransform(p, [0.66, 0.78], [0, 1]);
+  // the decorations leave as the sindoor spreads: toran and malas up, flowers down
+  const hangY = useTransform(p, [0.04, 0.34], ['0%', '-115%'], { ease: (v) => v * v });
+  const bedY = useTransform(p, [0.04, 0.3], ['0%', '115%'], { ease: (v) => v * v });
+  const paisFade = useTransform(p, [0.08, 0.3], [1, 0]);
 
   // the seal leans towards the pointer on desktop
   const mx = useMotionValue(0);
@@ -73,11 +79,67 @@ export function Opening() {
     <PinnedScene id="top" className="op" length={2.3} sceneRef={ref}>
       <div className="op-stage" onPointerMove={onMove}>
         <motion.div className="op-bgwrap" style={{ scale: bgScale }}>
-          <Img srcs={['opening-bg']} wide="opening-bg-wide" className="op-bg" eager />
+          <Img srcs={['opening-paper']} wide="opening-paper-wide" className="op-bg" eager />
+        </motion.div>
+
+        {/* gold paisley in the top corners, drawn in slowly */}
+        <motion.div className="op-decor" aria-hidden="true" style={{ opacity: paisFade }}>
+          {(['l', 'r'] as const).map((s) => (
+            <motion.div key={s} className={`op-pais op-pais-${s}`} style={{ x: s === 'l' ? driftL : driftR }}>
+              <motion.img
+                src="/img/gate-paisley.webp"
+                alt=""
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.6, ease: EASE, delay: 0.4 }}
+              />
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* marigold strands and the toran drop in from the top and sway */}
+        <motion.div className="op-decor op-hang" aria-hidden="true" style={{ y: hangY }}>
+          {(['l', 'r'] as const).flatMap((s) =>
+            [1, 2, 3, 4].map((n) => (
+              <motion.div
+                key={s + n}
+                className={`op-mala op-mala-${s} op-m${n}`}
+                initial={{ y: '-100%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 1.2, ease: EASE, delay: 0.3 + n * 0.1 + (s === 'r' ? 0.05 : 0) }}
+              >
+                <motion.img
+                  src="/img/gate-mala.webp"
+                  alt=""
+                  animate={{ rotate: [0, 1.1, 0, -1.1, 0] }}
+                  transition={{ duration: 5.6, ease: 'easeInOut', repeat: Infinity, delay: 1.6 + n * 0.7 }}
+                />
+              </motion.div>
+            )),
+          )}
+          <motion.div
+            className="op-toran"
+            initial={{ y: '-100%' }}
+            animate={{ y: '0%' }}
+            transition={{ duration: 1, ease: EASE, delay: 0.15 }}
+          />
+        </motion.div>
+
+        {/* a bed of flowers grows up along the bottom */}
+        <motion.div className="op-decor op-bed" aria-hidden="true" style={{ y: bedY }}>
+          <motion.div
+            className="op-flowers"
+            initial={{ y: '100%' }}
+            animate={{ y: '0%' }}
+            transition={{ duration: 1, ease: EASE, delay: 1 }}
+          />
         </motion.div>
 
         <div className="op-inner">
-          <motion.p className="op-blessing" style={{ opacity: early }}>
+          <motion.p
+            className="op-blessing"
+            style={{ color: blessingColor, backgroundColor: blessingBg, borderColor: blessingBorder }}
+          >
             <motion.span
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -165,9 +227,9 @@ export function Opening() {
         <motion.div className="op-prop op-prop-l" style={{ x: leftX, y: propY, rotate: propRotL }}>
           <motion.div style={{ x: driftL }}>
             <motion.div
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, ease: EASE, delay: 1.0 }}
+              initial={{ x: '-115%' }}
+              animate={{ x: '0%' }}
+              transition={{ duration: 1.3, ease: EASE, delay: 1.1 }}
             >
               <Img srcs={['props-left']} eager />
             </motion.div>
@@ -176,16 +238,16 @@ export function Opening() {
         <motion.div className="op-prop op-prop-r" style={{ x: rightX, y: propY, rotate: propRotR }}>
           <motion.div style={{ x: driftR }}>
             <motion.div
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, ease: EASE, delay: 1.15 }}
+              initial={{ x: '115%' }}
+              animate={{ x: '0%' }}
+              transition={{ duration: 1.3, ease: EASE, delay: 1.25 }}
             >
               <Img srcs={['props-right']} eager />
             </motion.div>
           </motion.div>
         </motion.div>
 
-        <motion.button type="button" className="op-hint" onClick={play} style={{ opacity: hint }}>
+        <motion.button type="button" className="op-hint op-hint-tap" onClick={play} style={{ opacity: hint }}>
           <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 2.1 }}>
             {t.tapHint}
           </motion.span>
