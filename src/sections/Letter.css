@@ -46,8 +46,8 @@
 }
 
 .lt-blessing {
-  font-size: 15px;
-  color: var(--maroon);
+  font-size: clamp(16px, 2vw, 19px);
+  color: var(--sindoor);
   letter-spacing: 0.04em;
 }
 
