@@ -1,0 +1,313 @@
+/* The wall in her painting, carried on past its edges */
+.br .pin-stage {
+  background:
+    radial-gradient(ellipse 26% 18% at 70% 14%, rgba(255, 244, 205, 0.5), transparent 70%),
+    radial-gradient(ellipse 34% 26% at 98% 30%, rgba(196, 140, 60, 0.13), transparent 70%),
+    linear-gradient(180deg, #F2D38A, #F3D485 55%, #ECC573);
+}
+
+.br-lights-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.br-lights-top {
+  left: -2%;
+  right: -2%;
+  top: 0;
+  height: 9svh;
+}
+
+/* the painting: the whole screen on a phone, the camera starts on her face */
+.br-art {
+  position: absolute;
+  inset: 10svh 0 0;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* a soft wash at the top so the title reads on any painting */
+.br-art::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30%;
+  /* its first strip is the wall itself, so the painting melts into it */
+  background: linear-gradient(180deg, #F2D38A 0%, rgba(250, 230, 180, 0.8) 12%, rgba(255, 240, 208, 0.5) 42%, rgba(255, 240, 208, 0));
+  pointer-events: none;
+}
+
+.br-cam {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.br-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* the title on the wall at the top, the line at the foot of the picture */
+.br-text {
+  position: absolute;
+  inset: 0 0 var(--lift);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(11svh, 84px) 16px max(4svh, 24px);
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.br-title {
+  font-size: clamp(38px, 11vw, 64px);
+  color: #A9101A;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6);
+  filter: url(#paint);
+}
+
+.br-hat {
+  display: inline-block;
+}
+
+.br-flourish {
+  margin-top: 2px;
+  color: #A9101A;
+}
+
+.br-line {
+  margin-top: auto;
+  padding: 7px 16px 8px;
+  border-radius: 999px;
+  background: rgba(255, 244, 214, 0.88);
+  box-shadow: 0 4px 16px rgba(80, 20, 10, 0.18);
+  font-size: clamp(16px, 4.3vw, 21px);
+  color: #6E1414;
+}
+
+/* the mukut: drops from above and settles straight on her name */
+.br-mukut {
+  position: absolute;
+  translate: -50% -88%;
+  pointer-events: auto;
+  transform-origin: 50% 90%;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 8px 10px rgba(90, 30, 10, 0.35));
+  z-index: 3;
+}
+
+.br-mukut-in {
+  display: block;
+  transform-origin: 50% 90%;
+}
+
+.br-mukut-img {
+  width: 100%;
+  height: auto;
+}
+
+/* The doors cover the whole screen and swing towards the viewer */
+.br-doors {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  perspective: 1600px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.br-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.br-door-l {
+  transform-origin: left center;
+}
+
+.br-door-r {
+  transform-origin: right center;
+}
+
+.br-door-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.br-door-r .br-door-img {
+  object-position: left center;
+}
+
+.br-door-l .br-door-img {
+  object-position: right center;
+}
+
+.br-door-shade {
+  position: absolute;
+  inset: 0;
+  background: #1d0d06;
+  pointer-events: none;
+}
+
+/* Drawn door leaf (fallback until the door art exists) */
+.dl {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 30% 18% at 30% 72%, rgba(222, 205, 160, 0.22), transparent 70%),
+    radial-gradient(ellipse 22% 12% at 70% 20%, rgba(222, 205, 160, 0.18), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 11px, rgba(255, 255, 255, 0.04) 11px 13px, transparent 13px 23px),
+    linear-gradient(180deg, #2E6E66, #255C55 60%, #1F4F49);
+  box-shadow: inset 0 0 0 10px #1B4540, inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+.dl-r {
+  border-left: 3px solid #12312D;
+}
+
+.dl-l {
+  border-right: 3px solid #12312D;
+}
+
+.dl-panel {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  border: 7px solid #1D4A44;
+  box-shadow:
+    inset 0 0 0 3px #3D827A,
+    inset 0 0 0 10px #255C55,
+    inset 0 0 0 12px #1D4A44,
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 14px);
+}
+
+.dl-panel-top {
+  top: 7%;
+  height: 40%;
+}
+
+.dl-panel-bottom {
+  top: 54%;
+  height: 39%;
+}
+
+.dl-bolt {
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(#4a4a44, #26261f);
+}
+
+.dl-l .dl-bolt {
+  right: 10px;
+}
+
+.dl-r .dl-bolt {
+  left: 10px;
+}
+
+.br-knock {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 5;
+  color: var(--ivory);
+  font-size: 15px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.br-knocker {
+  width: 58px;
+  height: 78px;
+  transform-origin: 50% 18%;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.br-knocker svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .br-text {
+    padding-top: 78px;
+  }
+  .br-title {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .br-lights-top {
+    left: 50%;
+    height: 12svh;
+  }
+  /* the painting covers the left half; its inner edge melts into the wall */
+  .br-art {
+    inset: 0 50% 0 0;
+    -webkit-mask: linear-gradient(90deg, #000 90%, transparent);
+    mask: linear-gradient(90deg, #000 90%, transparent);
+  }
+  .br-img {
+    object-position: 50% 52%;
+  }
+  .br-text {
+    left: 50%;
+    justify-content: center;
+    padding: 0 4vw;
+  }
+  .br-title {
+    font-size: clamp(42px, 4.6vw, 96px);
+    line-height: 1.12;
+    white-space: nowrap;
+  }
+  .br-flourish {
+    width: min(320px, 26vw);
+  }
+  .br-line {
+    margin-top: 18px;
+    font-size: 24px;
+    background: none;
+    box-shadow: none;
+  }
+  .dl-panel {
+    left: 18%;
+    right: 18%;
+  }
+}
+
+[data-near] .br-cam,
+[data-near] .br-door,
+[data-near] .br-mukut,
+[data-near] .br-lights-wrap {
+  will-change: transform;
+}
+
+@media (max-width: 1023px) {
+  .br-title {
+    filter: none;
+  }
+  .br-mukut,
+  .br-knocker {
+    filter: none;
+  }
+}

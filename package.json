@@ -1,0 +1,33 @@
+{
+  "name": "gaatchhora",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5240",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 5241",
+    "img": "node tools/process-images.mjs",
+    "img:phone": "node tools/bake-phone.mjs",
+    "favicon": "node tools/make-favicon.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.2.5",
+    "@fontsource/galada": "5.2.5",
+    "@fontsource/pinyon-script": "5.2.5",
+    "@fontsource/tiro-bangla": "5.2.5",
+    "lenis": "1.1.20",
+    "motion": "12.4.7",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.4",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "@vitejs/plugin-react": "4.3.4",
+    "sharp": "0.33.5",
+    "typescript": "5.7.3",
+    "vite": "6.2.0"
+  }
+}

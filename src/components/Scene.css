@@ -1,0 +1,129 @@
+/*
+ * A phone's address bar hides as you scroll, so the screen grows from 100svh
+ * to 100lvh. The stage is built for the taller one (or a strip of the page
+ * shows under it); things that sit on its bottom edge rise by --lift.
+ */
+:root {
+  --lift: 0px;
+}
+
+@supports (height: 100lvh) {
+  :root {
+    --lift: calc(100lvh - 100svh);
+  }
+}
+
+.pin {
+  position: relative;
+  height: calc(var(--len) * 100svh + var(--lift));
+}
+
+.pin-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  height: calc(100svh + var(--lift));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pin:not([data-near]):not(#top) > .pin-stage {
+  visibility: hidden;
+  content-visibility: hidden;
+}
+
+.pin:not([data-near]) * {
+  animation-play-state: paused !important;
+}
+
+/*
+ * Touch: one flick never runs past a section. It stops where a scene begins
+ * (whole on the screen, nothing revealed yet) and where it ends (everything
+ * revealed); in between the finger moves freely. Only browsers new enough to
+ * scroll freely inside a tall snap area get this; lib/settle.ts does a simpler
+ * version for the rest.
+ */
+@media (pointer: coarse) {
+  @supports (animation-timeline: scroll()) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
+    html.is-gliding {
+      scroll-snap-type: none;
+    }
+    .pin,
+    .block,
+    .ft {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+    .pin::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: var(--lift);
+      width: 1px;
+      height: 1px;
+      scroll-snap-align: end;
+      scroll-snap-stop: always;
+    }
+  }
+}
+
+.ink-title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  color: var(--sindoor);
+  line-height: 1.12;
+  /* room for Galada's tall matras and descenders inside the mask; the
+     negative margins keep the layout where it was */
+  padding: 0.3em 0.24em 0.22em;
+  margin: -0.18em -0.06em -0.14em;
+  /* pressed into the paper: a light lip under, a soft shade above */
+  text-shadow:
+    0 1px 0 rgba(255, 244, 214, 0.55),
+    0 -1px 0 rgba(70, 8, 10, 0.12),
+    0 6px 16px rgba(120, 20, 20, 0.14);
+}
+
+.flourish {
+  display: block;
+  width: min(240px, 60vw);
+  height: auto;
+  color: var(--gold);
+  margin-inline: auto;
+}
+
+/* A faint gold alpona watermark, the reel's paper texture */
+.alpona-mark {
+  position: absolute;
+  aspect-ratio: 1;
+  background: url('/img/alpona-gold.webp') center / contain no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, 3svh);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--ivory);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  z-index: 6;
+}
+
+@media (max-width: 1023px) {
+  .ink-title {
+    text-shadow: 0 1px 0 rgba(255, 244, 214, 0.45);
+  }
+  .pin[data-near] .ink-title {
+    will-change: transform;
+  }
+}

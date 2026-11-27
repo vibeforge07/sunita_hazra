@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+*.local
+.env*
+.DS_Store
+Thumbs.db
+
+# other creator's reel screenshots: local style reference only, never publish
+docs/reference/
+
+# raw generator output (big); processed webp copies live in public/img
+art/raw/
+_scaffold/

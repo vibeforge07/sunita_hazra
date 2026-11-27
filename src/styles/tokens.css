@@ -1,0 +1,31 @@
+:root {
+  /* Colours */
+  --sindoor: #B3121B;
+  --alta: #D7263D;
+  --maroon: #6E0F14;
+  --maroon-deep: #4E0A0E;
+  --cream: #F6E9CC;
+  --ivory: #FFF8E7;
+  --haldi: #E9A800;
+  --paan: #2F6B2F;
+  --gold: #B88A2C;
+  --gold-soft: #D9B970;
+  --ink: #3A1F14;
+  --ink-soft: #5B3A2C;
+  --line: rgba(110, 15, 20, 0.16);
+
+  /* Fonts */
+  --font-title: 'Galada', 'Tiro Bangla', serif;
+  --font-bangla: 'Tiro Bangla', serif;
+  --font-en-script: 'Pinyon Script', cursive;
+  --font-en-body: 'Cormorant Garamond', Georgia, serif;
+
+  /* Sizes */
+  --font-hero: clamp(56px, 9vw, 120px);
+  --font-section-title: clamp(42px, 6vw, 76px);
+  --font-names: clamp(24px, 3vw, 36px);
+  --font-body: clamp(17px, 1.6vw, 20px);
+  --font-label: clamp(14px, 1.3vw, 16px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

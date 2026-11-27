@@ -1,0 +1,566 @@
+/* ---------- a wedding-house courtyard: red wall, red-oxide floor ---------- */
+.fm .pin-stage {
+  /* phone */
+  --head-top: max(4svh, 29vw);
+  --court-top: calc(var(--head-top) + 120px);
+  --figw: min(36vw, 19svh);
+  --figh: calc(var(--figw) * 1.4);
+  --horizon: calc(var(--court-top) + var(--figh) * 0.58);
+  --ghatw: min(17vw, 9svh);
+  --gold: #e9c46a;
+  background:
+    radial-gradient(ellipse 72% 48% at 50% 42%, rgba(255, 170, 90, 0.38), rgba(255, 140, 60, 0) 70%),
+    linear-gradient(180deg, #7a0a13 0%, #a3141d 30%, #b0201f 60%, #8e1218 100%);
+  color: #fff1d6;
+}
+
+.fm-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--horizon);
+  bottom: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 18%, rgba(255, 200, 150, 0.22), transparent 70%),
+    linear-gradient(180deg, #7c1c12 0%, #94281a 10%, #7d1d13 55%, #561009 100%);
+  box-shadow: 0 -14px 30px rgba(40, 0, 4, 0.3);
+}
+
+/* the skirting line, bright in the middle and fading at the sides */
+.fm-floor::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 4%, #c9a24a 30%, #f2d58a 50%, #c9a24a 70%, transparent 96%);
+}
+
+/* a big gold alpana painted faintly on the wall behind them */
+.fm-mark {
+  width: min(130vw, 92svh);
+  left: 50%;
+  top: calc(var(--court-top) + var(--figh) * 0.3);
+  translate: -50% -50%;
+  background-image: url('/img/alpona-light.webp');
+  opacity: 0.1;
+}
+
+/* ---------- টুনি lights on the wall, behind the families ---------- */
+.fm-lights-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fm-lights {
+  left: 6vw;
+  right: 6vw;
+  top: calc(var(--court-top) - 3svh);
+  height: 10svh;
+}
+
+.fm-lights-desk {
+  display: none;
+}
+
+/* ---------- marigold and mango-leaf toran ---------- */
+.fm-toran {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fm-toran-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 6px rgba(40, 0, 4, 0.35));
+}
+
+.fm-world {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+/* ---------- title ---------- */
+.fm-head {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: var(--head-top);
+  text-align: center;
+  z-index: 2;
+}
+
+.fm-head .ink-title {
+  font-size: clamp(44px, 12vw, 92px);
+}
+
+.fm-title {
+  color: #ffd98a;
+  text-shadow: none;
+  filter: url(#paint) drop-shadow(0 3px 0 rgba(70, 5, 10, 0.55));
+}
+
+.fm-flourish {
+  color: var(--gold);
+}
+
+.fm-sub {
+  margin-top: 2px;
+  font-size: clamp(16px, 4.2vw, 22px);
+  color: #fbe3b8;
+}
+
+/* ---------- the courtyard: family | ghot | family ---------- */
+.fm-court {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--court-top);
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-areas:
+    'fb gh fg'
+    'nm nm nm';
+  justify-content: center;
+  align-items: end;
+  column-gap: 2vw;
+  row-gap: calc(var(--figw) * 0.24 + 40px);
+  z-index: 1;
+}
+
+.fm-fam {
+  position: relative;
+}
+
+.fm-fam-bride {
+  grid-area: fb;
+}
+
+.fm-fam-groom {
+  grid-area: fg;
+}
+
+.fm-stand {
+  position: relative;
+  width: var(--figw);
+  height: var(--figh);
+}
+
+/* warm lamp-light behind each family */
+.fm-stand::before {
+  content: '';
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: -12%;
+  bottom: 10%;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 214, 140, 0.55), rgba(255, 180, 90, 0.18) 55%, transparent 72%);
+  pointer-events: none;
+}
+
+/* alpana painted on the floor, laid flat under their feet */
+.fm-ground {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% 50%;
+  scale: 1 0.3;
+  pointer-events: none;
+}
+
+.fm-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fm-ring-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.92;
+}
+
+.fm-walk {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+
+.fm-figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fm-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 10px 8px rgba(40, 0, 4, 0.35));
+}
+
+/* where the thread is tied: each family's inner hand */
+.fm-hand {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+}
+
+.fm-fam-bride .fm-hand {
+  right: 8%;
+}
+
+.fm-fam-groom .fm-hand {
+  left: 8%;
+}
+
+.fm-caption {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: calc(100% + var(--figw) * 0.27);
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: clamp(20px, 5.4vw, 30px);
+  line-height: 1.2;
+  color: #ffd98a;
+  text-shadow: 0 2px 0 rgba(60, 0, 6, 0.5);
+}
+
+/* ---------- mangal ghot between them ---------- */
+.fm-ghat {
+  grid-area: gh;
+  width: var(--ghatw);
+  margin-bottom: calc(var(--ghatw) * -0.12);
+  transform-origin: 50% 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fm-ghat-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 6px rgba(40, 0, 4, 0.45));
+}
+
+/* ---------- names ---------- */
+.fm-names {
+  grid-area: nm;
+  justify-self: center;
+  width: min(100vw - 32px, 440px);
+  text-align: center;
+}
+
+.fm-row {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.fm-row dt {
+  font-size: clamp(15px, 3.8vw, 18px);
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.fm-row dt::after {
+  content: ' :';
+}
+
+.fm-row dd {
+  font-size: clamp(16px, 4.3vw, 21px);
+  color: #fff1d6;
+}
+
+.fm-row-main dd {
+  font-family: var(--font-title);
+  font-size: clamp(25px, 6.6vw, 36px);
+  color: #ffd98a;
+}
+
+/* ---------- the red-and-gold thread between the two houses ---------- */
+.fm-thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fm-cord,
+.fm-cord-twist {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.fm-cord {
+  stroke: #f2c14e;
+  stroke-width: 4;
+  filter: drop-shadow(0 2px 2px rgba(40, 0, 4, 0.45));
+}
+
+.fm-cord-twist {
+  stroke: #d0202a;
+  stroke-width: 4;
+  stroke-dasharray: 5 7;
+}
+
+.fm-knot {
+  position: absolute;
+  width: 48px;
+  height: 36px;
+  margin: -18px 0 0 -24px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.fm-knot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(40, 0, 4, 0.5));
+}
+
+/* ---------- বরণডালা and সিঁদুরকৌটো on the floor ---------- */
+.fm-props {
+  position: absolute;
+  inset: auto 0 var(--lift);
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.fm-prop {
+  position: absolute;
+  bottom: 1svh;
+  width: min(40vw, 19svh);
+  height: auto;
+  filter: drop-shadow(0 10px 8px rgba(30, 0, 2, 0.5));
+}
+
+.fm-prop-l {
+  left: 2vw;
+  rotate: -6deg;
+}
+
+.fm-prop-r {
+  right: 2vw;
+  rotate: 5deg;
+}
+
+@media (max-height: 760px) and (max-width: 1023px) {
+  .fm-props {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .fm .pin-stage {
+    --court-top: calc(var(--head-top) + 82px);
+    --figw: min(33vw, 19svh);
+  }
+  .fm-row {
+    line-height: 1.35;
+  }
+  .fm-sub {
+    display: none;
+  }
+  .fm-head .ink-title {
+    font-size: 40px;
+  }
+}
+
+/* ---------- desktop: names | family  ghot  family | names ---------- */
+@media (min-width: 1024px) {
+  .fm .pin-stage {
+    /* the toran's middle leaves hang down to about 13.7vw */
+    --head-top: 13.4vw;
+    --court-top: calc(var(--head-top) + 152px);
+    --figw: min(16.5vw, 26svh);
+    --ghatw: min(8vw, 13svh);
+    --horizon: calc(var(--court-top) + var(--figh) * 0.84);
+  }
+  .fm-lights-phone {
+    display: none;
+  }
+  .fm-lights-desk {
+    display: block;
+    left: 30vw;
+    right: 30vw;
+    top: calc(var(--court-top) + 1svh);
+  }
+  .fm-head .ink-title {
+    font-size: clamp(56px, 5.2vw, 88px);
+  }
+  .fm-court {
+    padding-inline: 11vw;
+    grid-template-columns: 1fr auto auto auto 1fr;
+    grid-template-areas: 'nb fb gh fg ng';
+    column-gap: 1.6vw;
+  }
+  .fm-names {
+    width: auto;
+    max-width: 380px;
+    align-self: start;
+    margin-top: calc(var(--figh) * 0.04);
+  }
+  .fm-names-bride {
+    grid-area: nb;
+    justify-self: end;
+    text-align: right;
+  }
+  .fm-names-groom {
+    grid-area: ng;
+    justify-self: start;
+    text-align: left;
+  }
+  /* a name plate: small gold label over each name */
+  .fm-row {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1.3;
+    margin-top: 10px;
+  }
+  .fm-row:first-child {
+    margin-top: 0;
+  }
+  .fm-names-bride .fm-row {
+    align-items: flex-end;
+  }
+  .fm-names-groom .fm-row {
+    align-items: flex-start;
+  }
+  .fm-row dt::after {
+    content: none;
+  }
+  .fm-row dt {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+  }
+  .fm-row dd {
+    font-size: clamp(17px, 1.4vw, 21px);
+    text-wrap: balance;
+  }
+  .fm-row-main dd {
+    font-size: clamp(40px, 3.5vw, 54px);
+    line-height: 1.05;
+  }
+  .fm-row-main {
+    padding-bottom: 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(233, 196, 106, 0.4);
+  }
+  .fm-honor {
+    display: block;
+    font-family: var(--font-bangla);
+    font-size: clamp(17px, 1.4vw, 20px);
+    color: #fbe3b8;
+    line-height: 1.4;
+  }
+  .fm-given {
+    display: block;
+  }
+  .fm-caption {
+    font-size: 30px;
+  }
+  .fm-prop {
+    width: min(17vw, 26svh);
+    bottom: 2svh;
+  }
+  .fm-prop-l {
+    left: 3vw;
+  }
+  .fm-prop-r {
+    right: 3vw;
+  }
+}
+
+/* short laptop screens: tighter name plates and court spacing so nothing clips at bottom */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .fm .pin-stage {
+    --head-top: min(10.5svh, 11vw);
+    --court-top: calc(var(--head-top) + 118px);
+    --figw: min(15vw, 22.5svh);
+  }
+  .fm-head .ink-title {
+    font-size: clamp(46px, 4.6vw, 72px);
+  }
+  .fm-caption {
+    font-size: 24px;
+    top: calc(100% + var(--figw) * 0.22);
+  }
+  .fm-row {
+    margin-top: 5px;
+    line-height: 1.22;
+  }
+  .fm-row-main {
+    padding-bottom: 6px;
+  }
+  .fm-row-main dd {
+    font-size: clamp(34px, 2.8vw, 44px);
+  }
+}
+
+/* the toran is a deep swag with cloth ends: on a wide screen it hangs over
+   the middle only, so it clears the title and the name plates */
+@media (min-width: 1024px) {
+  .fm-toran {
+    left: 21vw;
+    right: 21vw;
+  }
+}
+
+[data-near] .fm-mark,
+[data-near] .fm-fam,
+[data-near] .fm-walk,
+[data-near] .fm-ring,
+[data-near] .fm-ghat,
+[data-near] .fm-toran,
+[data-near] .fm-props,
+[data-near] .fm-thread,
+[data-near] .fm-knot {
+  will-change: transform;
+}
+
+[data-near] .fm-names,
+[data-near] .fm-lights-wrap {
+  will-change: opacity;
+}
+
+@media (max-width: 1023px) {
+  .fm-toran-img,
+  .fm-img,
+  .fm-ghat-img,
+  .fm-prop,
+  .fm-cord,
+  .fm-knot svg {
+    filter: none;
+  }
+  .fm-title {
+    filter: none;
+    text-shadow: 0 3px 0 rgba(70, 5, 10, 0.55);
+  }
+}

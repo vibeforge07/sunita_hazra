@@ -1,0 +1,531 @@
+[
+  {
+    "name": "char-bride",
+    "key": null,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "char-groom",
+    "key": null,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "bride-portrait",
+    "src": "char-bride",
+    "key": null,
+    "extract": [
+      20,
+      0,
+      440,
+      600
+    ],
+    "size": [
+      660,
+      840
+    ]
+  },
+  {
+    "name": "groom-portrait",
+    "src": "char-groom",
+    "key": null,
+    "extract": [
+      930,
+      0,
+      440,
+      600
+    ],
+    "size": [
+      660,
+      840
+    ]
+  },
+  {
+    "name": "opening-bg",
+    "key": null,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "opening-bg-wide",
+    "key": null,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "alpona-ring",
+    "key": "green",
+    "mode": "white",
+    "size": [
+      1000,
+      1000
+    ]
+  },
+  {
+    "name": "sindoor-disc",
+    "key": "green",
+    "mode": "red",
+    "trim": true,
+    "size": [
+      800,
+      800
+    ]
+  },
+  {
+    "name": "props-left",
+    "key": "blue",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      900,
+      700
+    ],
+    "erode": 1
+  },
+  {
+    "name": "props-right",
+    "key": "blue",
+    "mode": "global",
+    "trim": true,
+    "size": [
+      900,
+      700
+    ],
+    "erode": 1
+  },
+  {
+    "name": "bride-bg",
+    "key": null,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "bride-bg-wide",
+    "key": null,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "window-shutter",
+    "key": "magenta",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "groom-bg",
+    "key": null,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "groom-bg-wide",
+    "key": null,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "banana-tree",
+    "key": "blue",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "gaatchhora",
+    "key": null,
+    "size": [
+      1080,
+      1350
+    ]
+  },
+  {
+    "name": "gaatchhora-wide",
+    "key": null,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "wall-bg",
+    "key": null,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "wall-bg-wide",
+    "key": null,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "frame-wood",
+    "key": "green",
+    "mode": "global",
+    "size": [
+      1080,
+      1440
+    ]
+  },
+  {
+    "name": "family-bride",
+    "key": "green",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      1000,
+      1300
+    ],
+    "holes": 100,
+    "erode": 1
+  },
+  {
+    "name": "family-groom",
+    "key": "green",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      1000,
+      1300
+    ],
+    "holes": 100,
+    "erode": 1
+  },
+  {
+    "name": "event-aiburobhat",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "event-mehendi",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "event-gayeholud",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "event-biye",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "event-bouvat",
+    "key": null,
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  {
+    "name": "card-cover",
+    "key": null,
+    "extract": [
+      62,
+      72,
+      772,
+      1036
+    ],
+    "size": [
+      900,
+      1208
+    ]
+  },
+  {
+    "name": "card-paper",
+    "key": null,
+    "size": [
+      1080,
+      1440
+    ]
+  },
+  {
+    "name": "butterfly",
+    "key": "green",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      600,
+      600
+    ]
+  },
+  {
+    "name": "mangal-ghat",
+    "key": "blue",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      800,
+      1000
+    ],
+    "erode": 1
+  },
+  {
+    "name": "topor-mukut",
+    "key": "green",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      1000,
+      800
+    ]
+  },
+  {
+    "name": "footprint",
+    "key": "green",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      300,
+      300
+    ]
+  },
+  {
+    "name": "alpona-tile",
+    "key": "black",
+    "size": [
+      1200,
+      1200
+    ]
+  },
+  {
+    "name": "prajapati",
+    "src": "card-cover",
+    "extract": [
+      350,
+      524,
+      200,
+      140
+    ],
+    "key": "gold",
+    "trim": true,
+    "size": [
+      480,
+      340
+    ]
+  },
+  {
+    "name": "drishti",
+    "key": null,
+    "size": [
+      1080,
+      1350
+    ]
+  },
+  {
+    "name": "paan-left",
+    "src": "paan-hands",
+    "key": "blue",
+    "mode": "flood",
+    "trim": true,
+    "extract": "left-half",
+    "size": [
+      800,
+      1000
+    ]
+  },
+  {
+    "name": "paan-right",
+    "src": "paan-hands",
+    "key": "blue",
+    "mode": "flood",
+    "trim": true,
+    "extract": "right-half",
+    "size": [
+      800,
+      1000
+    ]
+  },
+  {
+    "name": "petal",
+    "src": "petals",
+    "key": "green",
+    "mode": "flood",
+    "holes": 150,
+    "split": 12,
+    "size": [
+      220,
+      220
+    ]
+  },
+  {
+    "name": "curtain",
+    "key": null,
+    "size": [
+      900,
+      1600
+    ]
+  },
+  {
+    "name": "valance",
+    "key": "green",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      2400,
+      700
+    ]
+  },
+  {
+    "name": "finale",
+    "key": null,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "finale-wide",
+    "key": null,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "name": "topor",
+    "src": "topor-mukut",
+    "key": "green",
+    "mode": "global",
+    "extract": [
+      90,
+      50,
+      470,
+      790
+    ],
+    "trim": true,
+    "size": [
+      600,
+      1000
+    ],
+    "erode": 1
+  },
+  {
+    "name": "mukut",
+    "src": "topor-mukut",
+    "key": "green",
+    "mode": "global",
+    "erode": 1,
+    "extract": [
+      560,
+      150,
+      640,
+      700
+    ],
+    "trim": true,
+    "size": [
+      700,
+      700
+    ]
+  },
+  {
+    "name": "kone-hero",
+    "key": null,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "kone-hero-desk",
+    "key": null,
+    "size": [
+      1080,
+      1350
+    ]
+  },
+  {
+    "name": "bor-hero",
+    "key": null,
+    "size": [
+      1080,
+      1920
+    ]
+  },
+  {
+    "name": "bor-hero-desk",
+    "key": null,
+    "size": [
+      1080,
+      1350
+    ]
+  },
+  {
+    "name": "phool-strand",
+    "src": "phool-strands",
+    "key": "green",
+    "mode": "flood",
+    "split": 5,
+    "size": [
+      320,
+      1800
+    ],
+    "erode": 1,
+    "lo": 16,
+    "hi": 44
+  },
+  {
+    "name": "toran",
+    "key": "magenta",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      1080,
+      1100
+    ],
+    "erode": 1
+  },
+  {
+    "name": "toran-wide",
+    "key": "magenta",
+    "mode": "flood",
+    "trim": true,
+    "size": [
+      1920,
+      772
+    ],
+    "erode": 1
+  }
+]

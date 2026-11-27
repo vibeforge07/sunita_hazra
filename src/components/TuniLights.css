@@ -1,0 +1,77 @@
+.tuni {
+  position: absolute;
+  pointer-events: none;
+}
+
+.tuni-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tuni-wires path {
+  fill: none;
+  stroke: #2B1A10;
+  stroke-width: 1.4;
+  opacity: 0.75;
+}
+
+/* bulbs blink in three groups, so the phone moves three layers, not fifty */
+.tuni-group {
+  position: absolute;
+  inset: 0;
+  animation: tuni-twinkle 2.4s ease-in-out infinite;
+}
+
+.tuni-bulb {
+  position: absolute;
+  width: 7px;
+  height: 9px;
+  translate: -50% -15%;
+  border-radius: 45% 45% 50% 50%;
+  background: radial-gradient(circle at 45% 35%, #fff 0 18%, var(--c) 55%, color-mix(in srgb, var(--c) 70%, #7a3a00));
+  box-shadow:
+    0 0 6px 1px var(--c),
+    0 0 16px 5px color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+/* the little socket the bulb hangs from */
+.tuni-bulb::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 4px;
+  height: 4px;
+  translate: -50% 0;
+  border-radius: 1px;
+  background: #3A2414;
+}
+
+@keyframes tuni-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.45;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tuni-bulb {
+    width: 8px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .tuni-bulb {
+    box-shadow: 0 0 9px 2px color-mix(in srgb, var(--c) 70%, transparent);
+  }
+}

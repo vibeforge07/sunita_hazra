@@ -1,0 +1,60 @@
+.pj {
+  position: fixed;
+  right: 14px;
+  bottom: max(18px, 3svh);
+  z-index: 35;
+  pointer-events: none;
+}
+
+.pj-btn {
+  pointer-events: auto;
+  display: block;
+  width: 62px;
+  height: 46px;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 6px 6px rgba(78, 10, 14, 0.25));
+}
+
+.pj-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  perspective: 160px;
+  rotate: -14deg;
+}
+
+/* the same cut-out twice, each showing one wing, hinged on the body */
+.pj-wing {
+  position: absolute;
+  inset: 0;
+  background: url('/img/prajapati.webp') center / contain no-repeat;
+}
+
+.pj-wing-l {
+  clip-path: inset(0 50% 0 0);
+  transform-origin: 50% 50%;
+}
+
+.pj-wing-r {
+  clip-path: inset(0 0 0 50%);
+  transform-origin: 50% 50%;
+}
+
+@media (min-width: 1024px) {
+  .pj {
+    right: auto;
+    left: 3vw;
+    bottom: 5svh;
+  }
+  .pj-btn {
+    width: 84px;
+    height: 62px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pj-btn {
+    filter: none;
+  }
+}

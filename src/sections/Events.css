@@ -1,0 +1,265 @@
+.ev .pin-stage {
+  background: radial-gradient(ellipse 90% 70% at 50% 45%, #7A1016, #3E080B 75%);
+}
+
+.ev-mark {
+  width: min(120vw, 900px);
+  background-image: url('/img/alpona-light.webp');
+  opacity: 0.08;
+}
+
+.ev-mark-a {
+  left: -45%;
+  top: -10%;
+}
+
+.ev-mark-b {
+  right: -50%;
+  bottom: -20%;
+}
+
+.ev-head {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: max(3svh, 16px);
+  text-align: center;
+  z-index: 2;
+}
+
+.ev-head .ink-title {
+  font-size: clamp(36px, min(11vw, 8.5svh), 84px);
+  color: #F2D58F;
+}
+
+.ev-flourish {
+  color: #E9C982;
+}
+
+/* ---------- the scroll ---------- */
+.ev-scroll {
+  --rod: clamp(24px, 6.4vw, 38px);
+  position: absolute;
+  container-type: inline-size;
+  left: 10px;
+  right: 10px;
+  top: calc(max(3svh, 16px) + clamp(36px, min(11vw, 8.5svh), 84px) * 1.25 + 22px);
+  bottom: calc(var(--lift) + max(8svh, 54px));
+}
+
+.ev-cloth {
+  position: absolute;
+  inset: 10px calc(var(--rod) * 0.55);
+  display: flex;
+  flex-direction: column;
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 80, 30, 0.035) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(120, 80, 30, 0.035) 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 50% 50%, #FBF1D9, #F1DFB6);
+  box-shadow: inset 0 0 40px rgba(120, 70, 20, 0.18);
+}
+
+/* pata border: black rules, a red band of yellow triangles, a row of white dots */
+.ev-band {
+  flex: none;
+  height: clamp(22px, 5vw, 30px);
+  border-block: 2px solid #2A160C;
+  background:
+    radial-gradient(circle, #FFF6DF 0 2px, transparent 2.5px) 0 50% / 14px 100% repeat-x,
+    linear-gradient(135deg, #E9A800 25%, transparent 25%) -9px 0 / 18px 100%,
+    linear-gradient(225deg, #E9A800 25%, transparent 25%) -9px 0 / 18px 100%,
+    #B3121B;
+}
+
+.ev-band-top {
+  margin-top: 8px;
+}
+
+.ev-band-bottom {
+  margin-bottom: 8px;
+}
+
+.ev-window {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.ev-track {
+  list-style: none;
+  display: flex;
+  height: 100%;
+}
+
+.ev-panel {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.1svh, 12px);
+  padding: clamp(6px, 1.3svh, 16px) 16px;
+  text-align: center;
+}
+
+/* a thin painted divider between scenes */
+.ev-panel + .ev-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8%;
+  bottom: 8%;
+  width: 8px;
+  border-inline: 1.5px solid #2A160C;
+  background: radial-gradient(circle, #B3121B 0 2px, transparent 2.5px) 50% 0 / 100% 12px repeat-y;
+}
+
+.ev-pic {
+  width: min(88%, 35svh * 1.33);
+  aspect-ratio: 4 / 3;
+  transition: scale 0.6s var(--ease);
+  scale: 0.94;
+}
+
+.ev-panel.is-on .ev-pic {
+  scale: 1;
+}
+
+.ev-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ev-meta {
+  flex: none;
+}
+
+.ev-name {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(28px, min(8.5vw, 6.2svh), 58px);
+  line-height: 1.1;
+  color: var(--sindoor);
+  text-shadow: 0 1px 0 rgba(255, 236, 190, 0.9);
+}
+
+.ev-day {
+  font-size: clamp(15px, min(4.2vw, 2.7svh), 21px);
+  color: var(--maroon);
+}
+
+.ev-time {
+  margin-top: 0;
+  font-size: clamp(14px, min(4vw, 2.5svh), 20px);
+  color: var(--sindoor);
+}
+
+/* wooden rollers with brass caps */
+.ev-rod {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--rod);
+  border-radius: calc(var(--rod) / 2);
+  background: linear-gradient(90deg, #3A1F0E, #7A4A24 22%, #C08A52 42%, #8A5A30 62%, #2E180A);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+.ev-rod::before,
+.ev-rod::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: calc(var(--rod) * 1.35);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFF0B8, #D4A440 40%, #7A5414 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.ev-rod::before {
+  top: calc(var(--rod) * -0.6);
+}
+
+.ev-rod::after {
+  bottom: calc(var(--rod) * -0.6);
+}
+
+.ev-rod-l {
+  left: 0;
+}
+
+.ev-rod-r {
+  right: 0;
+}
+
+.ev-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--lift) + max(3svh, 18px));
+  text-align: center;
+  font-size: 15px;
+  color: #F2D58F;
+}
+
+.ev-count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--lift) + max(2.6svh, 14px));
+  text-align: center;
+  font-size: 15px;
+  color: rgba(242, 213, 143, 0.75);
+}
+
+.ev-count span {
+  font-family: var(--font-title);
+  font-size: 26px;
+  color: #F2D58F;
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .ev-head .ink-title {
+    font-size: 40px;
+  }
+  .ev-scroll {
+    top: 104px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ev-scroll {
+    left: 4vw;
+    right: 4vw;
+    top: calc(max(2.5svh, 14px) + clamp(40px, min(7vw, 8.5svh), 84px) * 1.2 + 24px);
+    bottom: clamp(54px, 8svh, 76px);
+  }
+  .ev-track {
+    /* first and last scenes can sit in the middle, neighbours peek in at the sides */
+    padding-inline: 27%;
+  }
+  .ev-panel {
+    /* 100% of the padded track = 46% of the cloth */
+    width: 100%;
+    opacity: 0.4;
+    transition: opacity 0.6s var(--ease);
+  }
+  .ev-panel.is-on {
+    opacity: 1;
+  }
+  .ev-pic {
+    width: min(82%, 32svh * 1.33);
+  }
+}
+
+[data-near] .ev-track,
+[data-near] .ev-rod {
+  will-change: transform;
+}

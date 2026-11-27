@@ -1,0 +1,171 @@
+.lt {
+  background: var(--maroon);
+  isolation: isolate;
+}
+
+.lt-orn {
+  position: absolute;
+  width: min(70vw, 620px);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.lt-orn-a {
+  top: -18%;
+  left: -22%;
+}
+
+.lt-orn-b {
+  bottom: -20%;
+  right: -24%;
+}
+
+.lt-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.lt-card {
+  position: relative;
+  width: min(100%, 620px);
+  perspective: 1800px;
+  cursor: pointer;
+}
+
+/* Ivory card paper with its printed red border */
+.lt-paper {
+  position: relative;
+  background: var(--ivory) url('/img/card-paper.webp') center / 100% 100% no-repeat;
+  border-radius: 6px;
+  padding: clamp(46px, 11vw, 78px) clamp(28px, 9vw, 70px);
+  text-align: center;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.55);
+  color: var(--ink);
+}
+
+.lt-blessing {
+  font-size: 15px;
+  color: var(--maroon);
+  letter-spacing: 0.04em;
+}
+
+.lt-heading {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 56px);
+  color: var(--sindoor);
+  line-height: 1.2;
+  margin: 6px 0 4px;
+}
+
+.lt-heading::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 1px;
+  margin: 10px auto 0;
+  background: var(--gold);
+}
+
+.lt-salute {
+  margin-top: 16px;
+  font-size: 18px;
+  color: var(--maroon);
+}
+
+.lt-para {
+  margin-top: 12px;
+  font-size: clamp(16px, 1.8vw, 18.5px);
+  line-height: 1.85;
+}
+
+.lt-note {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.lt-sign {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lt-sign span {
+  font-size: 15px;
+  color: var(--gold);
+}
+
+.lt-sign strong {
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--sindoor);
+}
+
+/* The two doors of the folded card */
+.lt-flap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: #9E1A20;
+  backface-visibility: visible;
+  box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* each door shows its own half of one undistorted card front */
+.lt-flap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 200%;
+  background: url('/img/card-cover.webp') center / cover no-repeat;
+}
+
+.lt-flap-l {
+  left: 0;
+  transform-origin: left center;
+  border-radius: 6px 0 0 6px;
+}
+
+.lt-flap-l::before {
+  left: 0;
+}
+
+.lt-flap-r {
+  right: 0;
+  transform-origin: right center;
+  border-radius: 0 6px 6px 0;
+}
+
+.lt-flap-r::before {
+  right: 0;
+}
+
+.lt-prop {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .lt-prop {
+    display: block;
+    position: absolute;
+    bottom: -40px;
+    width: 220px;
+    height: auto;
+    pointer-events: none;
+  }
+  .lt-prop-l {
+    left: 2%;
+  }
+  .lt-prop-r {
+    right: 2%;
+  }
+}

@@ -1,0 +1,128 @@
+.ft {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100lvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse 90% 70% at 50% 40%, #C3161F, #8C0F17 75%);
+  color: var(--ivory);
+  text-align: center;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ft-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.ft-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.ft-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.has-art .ft-shade {
+  background: linear-gradient(180deg, rgba(40, 6, 4, 0.75), rgba(40, 6, 4, 0.25) 42%, transparent 60%);
+}
+
+.ft.has-art {
+  justify-content: flex-start;
+  padding-top: max(9svh, 60px);
+}
+
+.ft-orn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(130vw, 860px);
+  translate: -50% -50%;
+  opacity: 0.12;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ft-inner {
+  padding: 40px 20px;
+}
+
+.ft-line {
+  font-size: clamp(60px, 15vw, 128px) !important;
+  color: var(--ivory) !important;
+  text-shadow: 0 3px 18px rgba(60, 4, 8, 0.45);
+}
+
+.ft-flourish {
+  color: #E9C982;
+}
+
+.ft-names {
+  margin-top: 8px;
+  font-family: var(--font-title);
+  font-size: clamp(26px, 6.6vw, 40px);
+  color: #F2D58F;
+}
+
+.ft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(26px, 5svh, 44px);
+}
+
+.ft-btn {
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 17px;
+  color: var(--ivory);
+  border: 1.5px solid rgba(242, 213, 143, 0.75);
+  background: rgba(60, 6, 8, 0.25);
+  backdrop-filter: blur(4px);
+  transition: background 0.25s, scale 0.25s var(--ease);
+}
+
+.ft-btn:hover {
+  background: rgba(60, 6, 8, 0.45);
+}
+
+.ft-btn:active {
+  scale: 0.96;
+}
+
+.ft-btn-gold {
+  color: #4E0A0E;
+  border-color: transparent;
+  background: linear-gradient(180deg, #F6DE9C, #D9B062);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+}
+
+.ft-btn-gold:hover {
+  background: linear-gradient(180deg, #FBE7B0, #E2BC6E);
+}
+
+.ft-note {
+  min-height: 1.6em;
+  margin-top: 12px;
+  font-size: 15px;
+  color: #F2D58F;
+}
+
+@media (max-width: 1023px) {
+  .ft-btn {
+    backdrop-filter: none;
+  }
+  .ft-btn:not(.ft-btn-gold) {
+    background: rgba(60, 6, 8, 0.5);
+  }
+}

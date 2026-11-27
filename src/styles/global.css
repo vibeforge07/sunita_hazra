@@ -1,0 +1,160 @@
+@import '@fontsource/galada/bengali.css';
+@import '@fontsource/galada/latin.css';
+@import '@fontsource/tiro-bangla/bengali.css';
+@import '@fontsource/tiro-bangla/latin.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/pinyon-script/latin.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-bangla);
+  /* the seams between sections and the overscroll are card red, never white */
+  background: var(--maroon);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100svh;
+  background: var(--maroon);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--sindoor);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Layout helpers */
+.wrap {
+  width: min(1180px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.block {
+  position: relative;
+  padding-block: clamp(72px, 12vw, 140px);
+  overflow: hidden;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-bangla);
+  font-size: var(--font-label);
+  color: var(--sindoor);
+  letter-spacing: 0.04em;
+}
+
+.kicker::before,
+.kicker::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.h-title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  color: var(--sindoor);
+  font-size: var(--font-section-title);
+  line-height: 1.12;
+}
+
+.lede {
+  font-size: var(--font-body);
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.center {
+  text-align: center;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+/* Flower and gold-dust layer over everything, never catches taps */
+.petals-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Handmade-paper tooth over the whole card, like the reel's printed look */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 29;
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* phones: one full-screen blend less to draw every frame, and a canvas that
+   keeps its size while the address bar comes and goes */
+@media (max-width: 1023px) {
+  .paper-grain {
+    display: none;
+  }
+  .petals-canvas {
+    height: 100vh;
+    height: 100lvh;
+  }
+  .block {
+    min-height: 100svh;
+    min-height: 100lvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

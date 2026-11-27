@@ -1,0 +1,247 @@
+.op .pin-stage {
+  background: var(--cream);
+}
+
+.op-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.op-bgwrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform-origin: 50% 0%;
+}
+
+.op-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.op-inner {
+  --seal: min(74vw, 44svh, 440px);
+  position: absolute;
+  inset: 0 0 var(--lift);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(13svh, 110px) 0 max(17svh, 120px);
+  text-align: center;
+}
+
+.op-blessing {
+  font-size: clamp(14px, 1.4vw, 17px);
+  color: var(--maroon);
+  letter-spacing: 0.06em;
+  margin-bottom: clamp(8px, 2svh, 22px);
+}
+
+.op-guest {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-title);
+  font-size: clamp(20px, 5vw, 28px);
+  margin-bottom: 6px;
+}
+
+.op-tilt {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.op-seal {
+  position: relative;
+  z-index: 1;
+  width: var(--seal);
+  height: var(--seal);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the sindoor that spreads to fill the screen: soft, powdery edge */
+.op-flood {
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #B3121B 0 60%, #A80F18 64%, rgba(168, 15, 24, 0.75) 67%, rgba(168, 15, 24, 0) 71%);
+}
+
+.op-ring-turn {
+  position: absolute;
+  inset: 0;
+}
+
+/* White rice-paste alpona tinted to temple gold through a mask */
+.op-ring {
+  position: absolute;
+  inset: 0;
+  background: url('/img/alpona-gold.webp') center / contain no-repeat;
+}
+
+.op-disc {
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.op-disc .img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.op-title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-title);
+  color: var(--ivory);
+  font-size: calc(var(--seal) * 0.155);
+  line-height: 1.02;
+  text-shadow: 0 2px 10px rgba(78, 10, 14, 0.45);
+  padding-top: 0.12em;
+}
+
+.op-title span:last-child {
+  margin-top: -0.08em;
+}
+
+/* a slow ring of light saying "touch me" */
+.op-pulse {
+  position: absolute;
+  inset: 17%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 241, 214, 0.75);
+  animation: op-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes op-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.op-names {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(14px, 3svh, 32px);
+}
+
+.op-names h1 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(30px, 4.4vw, 52px);
+  line-height: 1.25;
+}
+
+.op-names p {
+  margin-top: 4px;
+  font-size: clamp(16px, 1.6vw, 20px);
+}
+
+.op-prop {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--lift) - 2svh);
+  width: min(44vw, 400px);
+  pointer-events: none;
+}
+
+.op-prop .img {
+  width: 100%;
+  height: auto;
+}
+
+.op-prop-l {
+  left: -3vw;
+}
+
+.op-prop-r {
+  right: -3vw;
+}
+
+.op-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--lift) + max(14px, 2.5svh));
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 15px;
+  color: var(--maroon);
+  z-index: 4;
+}
+
+.op-hint-end {
+  color: var(--ivory);
+}
+
+.op-hint svg {
+  width: 14px;
+  height: 20px;
+}
+
+/* Short phones: shrink the seal so the props never cover the names */
+@media (max-width: 767px) and (max-height: 700px) {
+  .op-inner {
+    --seal: min(66vw, 40svh);
+    padding: 104px 0 110px;
+  }
+  .op-prop {
+    width: 38vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .op-inner {
+    --seal: min(46svh, 470px);
+    padding: max(22svh, 180px) 0 max(8svh, 60px);
+  }
+  .op-prop {
+    width: min(27vw, 440px);
+    bottom: 0;
+  }
+  .op-prop-l {
+    left: 4vw;
+  }
+  .op-prop-r {
+    right: 4vw;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 780px) {
+  .op-inner {
+    --seal: min(40svh, 410px);
+    padding: max(12svh, 84px) 0 max(9svh, 58px);
+  }
+  .op-names {
+    margin-top: clamp(10px, 2svh, 22px);
+  }
+}
+
+.op-bgwrap,
+.op-flood,
+.op-ring-turn,
+.op-ring,
+.op-prop {
+  will-change: transform;
+}
