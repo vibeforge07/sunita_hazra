@@ -70,7 +70,7 @@ export const invite = {
   events: {
     title: "অনুষ্ঠান",
     hint: "পট খুলছে, নিচে নামুন",
-    line: "পাঁচটা দিন, দুজনে একসঙ্গে",
+    line: "চারটি অনুষ্ঠান, একসাথে",
     items: [
       {
         id: "aiburobhat",
@@ -100,13 +100,6 @@ export const invite = {
         day: "রবিবার, ৮ই ফাল্গুন",
         time: "লগ্ন সন্ধ্যা ৫টা ৪৫ মিনিট",
       },
-      {
-        id: "bouvat",
-        image: "event-bouvat",
-        name: "বউভাত",
-        day: "রবিবার, ৮ই ফাল্গুন",
-        time: "রাত ৮টা থেকে",
-      },
     ],
   },
   letter: {
@@ -135,13 +128,6 @@ export const invite = {
           venueLabel: "স্থান",
           venue: "উৎসব ভবন, হাওড়া",
         },
-        {
-          title: "প্রীতিভোজ (বউভাত)",
-          date: "রবিবার, ৮ই ফাল্গুন ১৪৩৩",
-          time: "রাত ৮টা থেকে",
-          venueLabel: "স্থান",
-          venue: "বাসভবন, কদমতলা, হাওড়া",
-        },
       ],
       countdownLabels: {
         days: "দিন",
@@ -163,13 +149,6 @@ export const invite = {
           venueLabel: "Venue",
           venue: "Utsav Bhavan, Howrah",
         },
-        {
-          title: "Reception",
-          date: "Sunday, 21 February 2027",
-          time: "8 pm onwards",
-          venueLabel: "Venue",
-          venue: "Basbhavan, Kadamtala, Howrah",
-        },
       ],
       countdownLabels: {
         days: "Days",
@@ -189,14 +168,6 @@ export const invite = {
         location: "উৎসব ভবন, হাওড়া",
         start: "2027-02-21T12:15:00Z",
         end: "2027-02-21T16:15:00Z",
-      },
-      {
-        uid: "reception-20270221@gaatchhora",
-        summary: "প্রীতিভোজ (বউভাত) — সুনিতা ও শৌভিক",
-        description: "সুনিতা ও শৌভিকের প্রীতিভোজ",
-        location: "বাসভবন, কদমতলা, হাওড়া",
-        start: "2027-02-21T14:30:00Z",
-        end: "2027-02-21T18:00:00Z",
       },
     ],
   },
