@@ -11,4 +11,5 @@ docs/reference/
 
 # raw generator output (big); processed webp copies live in public/img
 art/raw/
+generated/
 _scaffold/

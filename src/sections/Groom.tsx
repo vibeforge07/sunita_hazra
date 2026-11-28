@@ -105,7 +105,7 @@ export function Groom() {
 
   const bless = () => {
     const r = artRef.current?.getBoundingClientRect();
-    if (r) visit(r.left + r.width * 0.55, r.top + r.height * (arch ? 0.2 : 0.4));
+    if (r) visit(r.left + r.width * 0.5, r.top + r.height * (arch ? 0.2 : 0.33));
   };
 
   return (
