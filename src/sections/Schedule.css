@@ -108,6 +108,48 @@
   color: var(--gold);
 }
 
+.sc-address {
+  margin: 6px auto 0;
+  max-width: 34ch;
+  font-size: clamp(15px, 3.8vw, 18px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.sc-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(179, 18, 27, 0.45);
+  color: var(--sindoor);
+  font-family: var(--font-bangla);
+  font-size: 15px;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.is-en .sc-map {
+  font-family: var(--font-en-body);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.sc-map:hover {
+  background: var(--sindoor);
+  border-color: var(--sindoor);
+  color: var(--ivory);
+}
+
+.sc-map svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
 .sc-count {
   display: flex;
   flex-direction: column;

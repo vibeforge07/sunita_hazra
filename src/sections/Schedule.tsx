@@ -110,6 +110,27 @@ export function Schedule() {
                     <span>{e.venueLabel}</span>
                     {e.venue}
                   </p>
+                  {e.address && <p className="sc-address">{e.address}</p>}
+                  {e.mapUrl && (
+                    <a
+                      className="sc-map"
+                      href={e.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M12 21s-6.5-6.2-6.5-11.5a6.5 6.5 0 1 1 13 0C18.5 14.8 12 21 12 21Z"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinejoin="round"
+                        />
+                        <circle cx="12" cy="9.5" r="2.3" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                      </svg>
+                      {e.mapLabel}
+                    </a>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </Reveal>
